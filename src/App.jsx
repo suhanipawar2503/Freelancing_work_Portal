@@ -2,16 +2,18 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 
+import ApplicationProvider from './context/ApplicationContext';
+
 function App() {
   return (
-    <div>
+    
+    <ApplicationProvider>
       <Navbar />
       <Home />
       <Footer />
-      {/* <h1>FreeLancing Work Portal</h1>
-      <p> Connect with startups and find freelance work.</p> */}
-    </div>
-  )
+       
+    </ApplicationProvider>
+  );
 }
 
 export default App;

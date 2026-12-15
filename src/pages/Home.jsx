@@ -1,9 +1,14 @@
-import { useState , useRef, useEffect } from "react";
+import { useState , useRef, useEffect, useContext } from "react";
 import JobCard from "../components/JobCard";
 import VisitTimer from "../components/VisitTimer";
 
+import {ApplicationContext} from "../context/ApplicationContext";
+
 
 function Home() {
+
+    //Access shared application data from context API
+    const {appliedJobs, handleApply} = useContext(ApplicationContext);
 
     //all job information is stored in one arrayy
     const [jobs, setJobs] = useState ([
@@ -63,13 +68,13 @@ function Home() {
 
     // State stored in the parent component
     // It stores the IDs of jobs that the freelancer has applied to
-    const [appliedJobs, setAppliedJobs] = useState([]);
+
 
 
     useEffect(
 
         ()=>{
-            const count=appliedJobs;
+            const count=appliedJobs.length;
             if(count===0){
                 document.title="Freelancing Work Portal";
             }else{
@@ -81,23 +86,7 @@ function Home() {
     );
 
 
-    // This function is passed to JobCard through props
-    function handleApply(jobId) {
-
-        // Check whether the freelancer has already applied
-        // If already applied, remove the application
-        if (appliedJobs.includes(jobId)) {
-
-            setAppliedJobs(previousJobs =>
-                previousJobs.filter(id => id !== jobId)
-            );
-        }
-        else {// If not applied, add the application
-
-            setAppliedJobs(previousJobs => [...previousJobs, jobId]);
-
-        }
-    }
+    
 
     // Handle the form submission 
     function handleSubmit(event){
@@ -184,7 +173,7 @@ function Home() {
 
                 {/* Controlled component 2 */}
                 <div>
-                    <lable>Company Name:</lable>
+                    <label>Company Name:</label>
                     <input
                     type="text"
                     placeholder="Enter company name"
@@ -285,6 +274,7 @@ function Home() {
                         description={job.description}
                         deadline={job.deadline}
                         additionalNotes={job.additionalNotes}
+                        //Read aaplication status from context
                         isApplied={appliedJobs.includes(job.id)}
                         onApply={() => handleApply(job.id)}
 
