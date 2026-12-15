@@ -1,5 +1,7 @@
 import { useState , useRef, useEffect } from "react";
 import JobCard from "../components/JobCard";
+import VisitTimer from "../components/VisitTimer";
+
 
 function Home() {
 
@@ -45,6 +47,10 @@ function Home() {
     const [skills , setSkills] = useState("");
     const [description , setDescription] = useState("");
     const [deadline , setDeadline] = useState("");
+
+
+    //control whether the timer component is displayed
+    const[showTimer , setShowTimer] = useState(true);
 
     //Ref for the uncontrolled form field
     const additionalNotesRef = useRef(null);
@@ -144,13 +150,23 @@ function Home() {
             <p>
                 Discover projects posted by startups and clients.
             </p>
+            {/*Component Lifecycle and cleanup Example */}
+            <button 
+            type="button"
+            onClick={()=>setShowTimer(previous=> !previous)}
+            >
+                {showTimer ? "Hide Visit Timer" : "Show Visit Timer"}
+            </button>
+
+            {showTimer && <VisitTimer/>}
 
             {/* Form to add new job */}
             <h2>Post a New Job</h2>
+            <button type ="button" onClick={handleFocusTitle}>Focus Job title</button>
             
             <form onSubmit={handleSubmit}>
 
-                <button type ="button" onClick={handleFocusTitle}>Focus Job title</button>
+                
 
                 {/* Controlled component 1 */}
                 <div>
