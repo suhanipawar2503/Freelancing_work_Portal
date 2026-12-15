@@ -1,37 +1,57 @@
 
-import { createContext, useState } from "react";
+import { createContext, useReducer } from "react";
 
 // 1. Create Context
 export const ApplicationContext = createContext();
 
+//2. Reducer Function
+function applicationReducer(state, action){
+  switch(action.type){
+
+    case "APPLY_JOB":
+      //add the job ID to applications
+      return [...state, action.payload];
+
+      case "WITHDRAW_JOB":
+        //remove the job ID from applications
+        return state.filter(id => id!== action.payload);
+
+        default:
+          return state;
+
+  }
+}
+
 function ApplicationProvider({ children }) {
 
-    // 2. Shared state: stores applied job IDs
-    const [appliedJobs, setAppliedJobs] = useState([]);
+    // 3. Manage Application satate using useReducer
 
-    // 3. Shared function: Apply or Withdraw
+    const [appliedJobs, dispatch] = useReducer(applicationReducer, []);
+
+    // 4 function to : Apply or Withdraw job
     function handleApply(jobId) {
 
         if (appliedJobs.includes(jobId)) {
 
-            // Remove job ID when withdrawing
-            setAppliedJobs(previousJobs =>
-                previousJobs.filter(id => id !== jobId)
-            );
+            //dispatch withdraw action
+            dispatch({
+              type:"WITHDRAW_JOB",
+              payload: jobId
+            });
 
         } else {
 
-            // Add job ID when applying
-            setAppliedJobs(previousJobs => [
-                ...previousJobs,
-                jobId
-            ]);
+           //dispatch apply action
+           dispatch({
+            type: "APPLY_JOB",
+            payload: jobId
+           });
 
         }
     }
 
     return (
-        // 4. Make data available to child components
+        // 5. share a state and function through context
         <ApplicationContext.Provider
             value={{ appliedJobs, handleApply }}
         >
