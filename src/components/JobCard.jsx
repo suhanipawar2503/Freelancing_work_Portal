@@ -52,6 +52,12 @@ function JobCard(props) {
                 <div>
                     <p>Description: {props.description}</p>
                     <p>Deadline: {props.deadline}</p>
+                    {/* Display additional notes if they exist */}
+                    {props.addtionalNotes && (
+                        <p>
+                            additional Notes: {props.additionalNotes}
+                        </p>
+                    )}
                 </div>
             )}
 
