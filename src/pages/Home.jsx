@@ -10,40 +10,16 @@ function Home() {
     //Access shared application data from context API
     const {appliedJobs, handleApply} = useContext(ApplicationContext);
 
-    //all job information is stored in one arrayy
-    const [jobs, setJobs] = useState ([
-        {
-            id: 1,
-            title: "E-Commerece Website",
-            company: "Tech Startup",
-            budget: "₹50,000",
-            skills: "React, Node.js",
-            description: "Build an online shopping website for a startup.",
-            deadline: "30 Days",
-            additionalNotes:""
-        },
-        {
-            id: 2,
-            title: "Portfolio Website",
-            company: "Design",
-            budget: "₹20,000",
-            skills: "React , CSS",
-            description: "Create a professional portfolio website.",
-            deadline: "15 Days",
-            additionalNotes:""
+    //store jobs recieved from backend
+    const [jobs, setJobs] = useState ([]);
 
-        },
-        {
-            id: 3,
-            title: "Mobile App UI",
-            company: "Startup Hub",
-            budget: "₹30,000",
-            skills: "Fllutter, UI/UX",
-            description: "Design a modern mobile application interface.",
-            deadline: "20 Days",
-            additionalNotes:""
-        }
-    ]);
+    //Track API loading status
+    const [loading, setLoading] = useState(true);
+
+    //Store API error messages
+    const[error, setError] = useState("");
+
+
 
     //state controlled form fields
     const [title , setTitle] = useState("");
@@ -63,6 +39,33 @@ function Home() {
 
 //create a ref to access the job title input dom element 
     const titleInputRef = useRef(null);
+
+
+    useEffect(()=>{
+        async function fetchJobs(){
+            try{
+                setLoading(true);
+                setError("");
+
+                const response = await fetch("http://localhost:5000/jobs");
+                
+                if(!response.ok){
+                    throw new Error("Failed to Fetch Jobs");
+                }
+
+                const data = await response.json();
+                setJobs(data);
+            }
+            catch(error){
+                setError(error.message);
+            }
+            finally{
+                setLoading(false);
+            }
+        }
+
+        fetchJobs();
+    },[]);
 
 
 
@@ -89,7 +92,7 @@ function Home() {
     
 
     // Handle the form submission 
-    function handleSubmit(event){
+    async function handleSubmit(event){
         // Prevent the default form submission behavior
         event.preventDefault();
 
@@ -98,7 +101,7 @@ function Home() {
 
         //create a new job object
         const newJob={
-            id:Date.now(),
+
             title:title,
             company:company,
             budget:`₹${budget}`,
@@ -107,12 +110,34 @@ function Home() {
             deadline:deadline,
             additionalNotes:additionalNotes
 
-        }
+        };
 
-        //add the new job to the existing jobs array
-        setJobs(previousJobs => [...previousJobs, newJob]);
+        try{
+            setError("");
 
-        //clear the form fields after submission
+            //POST API : send new job to backend
+
+            const response = await fetch("http://localhost:5000/jobs", {
+                method:"POST",
+                headers:{
+                    "Content-Type" : "application/json"
+                },
+                body:JSON.stringify(newJob)
+            });
+
+            if(!response.ok){
+                throw new Error("Failed to Post Job");
+            }
+
+            //Get the saved job returned by backend
+
+            const savedJob = await response.json();
+
+            // Update React state with the saved job
+
+            setJobs(previousJobs => [...previousJobs, savedJob]);
+
+            //clear the form fields after submission
         setTitle("");
         setCompany("");
         setBudget("");
@@ -122,6 +147,11 @@ function Home() {
 
         // clear the uncontrolled input field
         additionalNotesRef.current.value="";
+
+        }catch(error){
+            setError(error.message);
+
+        }    
 
     }
 
@@ -263,24 +293,32 @@ function Home() {
             <h2>Available Work</h2>
             {/* map() creates a JobCard for every job*/}
 
-            {
-                jobs.map(job => (
-                    <JobCard
-                        key={job.id}
-                        title={job.title}
-                        company={job.company}
-                        budget={job.budget}
-                        skills={job.skills}
-                        description={job.description}
-                        deadline={job.deadline}
-                        additionalNotes={job.additionalNotes}
-                        //Read aaplication status from context
-                        isApplied={appliedJobs.includes(job.id)}
-                        onApply={() => handleApply(job.id)}
+         { loading ? (
+            <p>Loading Jobs....</p>
+            ) : error ? (
+                <p>Error : {error}</p>
+            ): jobs.length===0 ? (
+                <p>No jobs Available</p>
+            ) :
+            (
+                jobs.map(job =>
+                    (
+                    <JobCard 
+                    key={job.id}
+                    title={job.title}
+                    company={job.company}
+                    budget={job.budget}
+                    skills={job.skills}
+                    description={job.description}
+                    deadline={job.deadline}
+                    additionalNotes={job.additionalNotes}
+                    isApplied={appliedJobs.includes(job.id)}
+                    onApply={() => handleApply(job.id)}
 
                     />
                 ))
-            }
+            )
+        }
 
 
         </main>

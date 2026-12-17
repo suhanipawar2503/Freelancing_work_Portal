@@ -1,0 +1,44 @@
+{
+  "jobs": [
+    {
+      "id": 1,
+      "title": "E-Commerce Website",
+      "company": "Tech Startup",
+      "budget": "₹50,000",
+      "skills": "React, Node.js",
+      "description": "Build an online shopping website.",
+      "deadline": "30 Days",
+      "additionalNotes": ""
+    },
+    {
+      "id": 2,
+      "title": "Portfolio Website",
+      "company": "Design Studio",
+      "budget": "₹20,000",
+      "skills": "React, CSS",
+      "description": "Create a professional portfolio website.",
+      "deadline": "15 Days",
+      "additionalNotes": ""
+    },
+    {
+      "id": 3,
+      "title": "Mobile App UI",
+      "company": "Startup Hub",
+      "budget": "₹30,000",
+      "skills": "Flutter, UI/UX",
+      "description": "Design a mobile application interface.",
+      "deadline": "20 Days",
+      "additionalNotes": ""
+    },
+    {
+      "title": "E-commerce Website",
+      "company": "ABC Technologies",
+      "budget": "₹50000",
+      "skills": "react, node.js",
+      "description": "Build an online shopping website",
+      "deadline": "30 days",
+      "additionalNotes": "Payment milestone based",
+      "id": 4
+    }
+  ]
+}
