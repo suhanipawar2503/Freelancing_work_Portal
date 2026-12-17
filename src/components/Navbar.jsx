@@ -1,5 +1,9 @@
 import {useContext} from "react";
+import {Link, NavLink} from 'react-router-dom';
+
 import {ApplicationContext} from "../context/ApplicationContext";
+
+
 
 function Navbar() {
 
@@ -10,15 +14,18 @@ function Navbar() {
     // This component represents the navigation bar
     return (
         <nav>
-            <h2>FreelanceHub</h2>
-            <p>
-                Find Work | Post Work | Login
+            <h2>
+                <Link to="/">Freelancing Portal</Link>
+            </h2>
+            <div>
+                <NavLink to="/">Home</NavLink>
+                <NavLink to="/jobs">Browse Jobs</NavLink>
+                <NavLink to="/applications">My Applications ({appliedJobs.length})</NavLink>
 
-                
-            </p>
-            <p>My Applications:{appliedJobs.length}</p>
+                <NavLink to="/about">About</NavLink>
+            </div>
         </nav>
-    )
+    );
 }
 
 export default Navbar;
